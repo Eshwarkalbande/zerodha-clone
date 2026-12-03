@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="56" viewBox="0 0 210 56">
+<rect x="2" y="6" width="44" height="44" rx="11" fill="#387ed1"/>
+<path d="M12 36 L21 26 L27 32 L37 19" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 19 H37 V27" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="38" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#387ed1" letter-spacing="-0.5">Zerodha</text>
+</svg>

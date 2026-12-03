@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
+<defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a50"/><stop offset="1" stop-color="#f4511e"/></linearGradient></defs>
+<circle cx="250" cy="175" r="150" fill="#fff0e9"/>
+<circle cx="250" cy="175" r="108" fill="url(#o)"/>
+<text x="250" y="204" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="84" font-weight="700" fill="#fff" text-anchor="middle">₹20</text>
+<g stroke-linecap="round">
+<line x1="92" y1="120" x2="92" y2="190" stroke="#43a047" stroke-width="3"/><rect x="82" y="134" width="20" height="40" rx="3" fill="#43a047"/>
+<line x1="132" y1="100" x2="132" y2="170" stroke="#43a047" stroke-width="3"/><rect x="122" y="112" width="20" height="44" rx="3" fill="#43a047"/>
+<line x1="372" y1="150" x2="372" y2="226" stroke="#df514c" stroke-width="3"/><rect x="362" y="164" width="20" height="46" rx="3" fill="#df514c"/>
+<line x1="412" y1="170" x2="412" y2="246" stroke="#df514c" stroke-width="3"/><rect x="402" y="184" width="20" height="46" rx="3" fill="#df514c"/>
+</g>
+<path d="M60 290 L130 250 L190 270 L260 228 L330 246 L440 190" stroke="#387ed1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="440" cy="190" r="7" fill="#387ed1"/>
+</svg>
