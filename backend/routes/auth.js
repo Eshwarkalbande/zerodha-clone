@@ -13,12 +13,13 @@ function getJwtSecret() {
 }
 
 function cookieOptions() {
+  const isProd = process.env.NODE_ENV === "production";
   return {
     httpOnly: true,
     maxAge: sessionDurationMs,
     path: "/",
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
   };
 }
 
@@ -136,12 +137,16 @@ router.post("/login", async (req, res) => {
   try {
     const user = await UserModel.findOne({ email: credentials.email });
     const passwordMatches =
-      user && typeof user.passwordHash === "string" && await bcrypt.compare(password, user.passwordHash);
+      user && typeof user.passwordHash === "string" && (await bcrypt.compare(password, user.passwordHash));
     if (!passwordMatches) {
       return res.status(401).json({ error: "Email or password is incorrect." });
     }
 
-    return res.json(issueSession(user, res));
+    const session = issueSession(user, res);
+    if (!session) {
+      return res.status(503).json({ error: "Authentication is not configured on the server." });
+    }
+    return res.json(session);
   } catch (error) {
     console.error("Login failed:", error.name);
     return res.status(500).json({ error: "Login could not be completed. Please try again." });

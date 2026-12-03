@@ -1,14 +1,20 @@
+function trimTrailingSlash(url) {
+  return typeof url === "string" ? url.trim().replace(/\/+$/, "") : "";
+}
+
 export function createConfig(env, nodeEnv, logError = console.error) {
   const isProduction = nodeEnv === "production";
   const apiUrl =
-    env.REACT_APP_API_URL || (isProduction ? "" : "http://localhost:3002");
+    trimTrailingSlash(env.REACT_APP_API_URL) ||
+    (isProduction ? "" : "http://localhost:3002");
   const dashboardUrl =
-    env.REACT_APP_DASHBOARD_URL || (isProduction ? "" : "http://localhost:3003");
+    trimTrailingSlash(env.REACT_APP_DASHBOARD_URL) ||
+    (isProduction ? "" : "http://localhost:3003");
 
-  if (isProduction && !env.REACT_APP_API_URL) {
+  if (isProduction && !apiUrl) {
     logError("Missing REACT_APP_API_URL; signup requests will fail.");
   }
-  if (isProduction && !env.REACT_APP_DASHBOARD_URL) {
+  if (isProduction && !dashboardUrl) {
     logError("Missing REACT_APP_DASHBOARD_URL; dashboard links will fail.");
   }
 

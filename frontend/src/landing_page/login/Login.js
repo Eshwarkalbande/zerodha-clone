@@ -11,8 +11,10 @@ function getDashboardDestination() {
 
   try {
     const requestedUrl = new URL(requestedDestination);
-    const dashboardOrigin = new URL(config.dashboardUrl).origin;
-    return requestedUrl.origin === dashboardOrigin ? requestedUrl.href : fallback;
+    const dashboardOrigin = config.dashboardUrl ? new URL(config.dashboardUrl).origin : "";
+    return dashboardOrigin && requestedUrl.origin === dashboardOrigin
+      ? requestedUrl.href
+      : fallback;
   } catch {
     return fallback;
   }
