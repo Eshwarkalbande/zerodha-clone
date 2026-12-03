@@ -1,8 +1,6 @@
 require("dotenv").config();
 
-
-// const app = express();
-app.set("trust proxy", 1);
+const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
@@ -16,6 +14,7 @@ const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
+app.set("trust proxy", 1);
 const chatRateWindows = new Map();
 const chatRateWindowMs = 60 * 1000;
 const chatRateLimit = 10;
